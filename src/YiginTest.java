@@ -1,3 +1,6 @@
+import java.util.HashMap;
+import java.util.Map;
+
 public class YiginTest {
     private final Icerik icerik;
 
@@ -10,8 +13,10 @@ public class YiginTest {
         private final boolean izlendiMi;
         private final double puan;
         private final IzlemeDurumu izlemeDurumu;
-        private final Integer toplamBolum;
+        private final int[] sezonBolumSayilari;
         private final Integer izlenenBolum;
+        private final Map<Integer, String> bolumNotlari;
+        private final Map<Integer, Double> bolumPuanlari;
         private final Durum onceki;
 
         private Durum(Icerik icerik, Durum onceki) {
@@ -24,11 +29,15 @@ public class YiginTest {
 
             if (icerik instanceof Dizi) {
                 Dizi dizi = (Dizi) icerik;
-                this.toplamBolum = dizi.getToplamBolum();
+                this.sezonBolumSayilari = dizi.getSezonBolumSayilariDizisi();
                 this.izlenenBolum = dizi.getIzlenenBolum();
+                this.bolumNotlari = new HashMap<>(dizi.getTumBolumNotlari());
+                this.bolumPuanlari = new HashMap<>(dizi.getTumBolumPuanlari());
             } else {
-                this.toplamBolum = null;
+                this.sezonBolumSayilari = null;
                 this.izlenenBolum = null;
+                this.bolumNotlari = null;
+                this.bolumPuanlari = null;
             }
 
             this.onceki = onceki;
@@ -62,11 +71,11 @@ public class YiginTest {
                 tepe.izlemeDurumu
         );
 
-        if (icerik instanceof Dizi && tepe.toplamBolum != null) {
-            ((Dizi) icerik).bolumDurumunuGeriYukle(
-                    tepe.toplamBolum,
-                    tepe.izlenenBolum
-            );
+        if (icerik instanceof Dizi && tepe.sezonBolumSayilari != null && tepe.izlenenBolum != null) {
+            Dizi dizi = (Dizi) icerik;
+            dizi.sezonBolumleriAyarla(tepe.sezonBolumSayilari, tepe.izlenenBolum);
+            dizi.bolumNotlariniKopyala(tepe.bolumNotlari);
+            dizi.bolumPuanlariniKopyala(tepe.bolumPuanlari);
         }
 
         tepe = tepe.onceki;
@@ -87,19 +96,21 @@ public class YiginTest {
         while (gecici != null) {
             String bolumBilgisi = "";
 
-            if (gecici.izlenenBolum != null) {
+            if (gecici.izlenenBolum != null && gecici.sezonBolumSayilari != null) {
+                int toplam = 0;
+                for (int b : gecici.sezonBolumSayilari) toplam += b;
                 bolumBilgisi = ", bölüm: "
                         + gecici.izlenenBolum
                         + "/"
-                        + gecici.toplamBolum;
+                        + toplam;
             }
 
             System.out.println(
                     sira + ". " + gecici.ad
-                    + ", izlendi: " + gecici.izlendiMi
-                    + ", durum: " + gecici.izlemeDurumu
-                    + ", puan: " + gecici.puan
-                    + bolumBilgisi
+                            + ", izlendi: " + gecici.izlendiMi
+                            + ", durum: " + gecici.izlemeDurumu
+                            + ", puan: " + gecici.puan
+                            + bolumBilgisi
             );
 
             gecici = gecici.onceki;
