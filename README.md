@@ -8,19 +8,19 @@ veri yapıları dönem sonu projesi/dizivefilmtakipuygulamasi
 
 | giriş ekranı | yeni hesap oluşturma |
 | :---: | :---: |
-| <img src="screenshots/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20011121.png" alt="giriş ekranı" width="360" /> | <img src="screenshots/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20011135.png" alt="yeni hesap oluşturma" width="360" /> |
+| <img src="docs/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20011121.png" alt="giriş ekranı" width="360" /> | <img src="docs/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20011135.png" alt="yeni hesap oluşturma" width="360" /> |
 
 ### koleksiyon vitrini ve izleme sırası
 
 | tüm koleksiyon | izleme sırası |
 | :---: | :---: |
-| <img src="screenshots/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20011231.png" alt="tüm koleksiyon" width="420" /> | <img src="screenshots/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20011320.png" alt="izleme sırası" width="420" /> |
+| <img src="docs/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20011231.png" alt="tüm koleksiyon" width="420" /> | <img src="docs/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20011320.png" alt="izleme sırası" width="420" /> |
 
 ### detay çekmecesi ve yönetici paneli
 
 | detay ve bölüm takibi | yönetici paneli |
 | :---: | :---: |
-| <img src="screenshots/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20011257.png" alt="detay ve bölüm takibi" width="420" /> | <img src="screenshots/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20011346.png" alt="yönetici paneli" width="420" /> |
+| <img src="docs/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20011257.png" alt="detay ve bölüm takibi" width="420" /> | <img src="docs/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20011346.png" alt="yönetici paneli" width="420" /> |
 
 ## kullanılan teknolojiler
 **programlama dili:** java
