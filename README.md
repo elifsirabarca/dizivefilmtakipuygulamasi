@@ -7,19 +7,19 @@ veri yapıları dönem sonu projesi/dizivefilmtakipuygulamasi
 
 | giriş ekranı | yeni hesap oluşturma |
 | :---: | :---: |
-| ![giriş ekranı](screenshots/giris.png) | ![yeni hesap oluşturma](screenshots/kayit.png) |
+| ![giriş ekranı](screenshots/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20004743.png) | ![yeni hesap oluşturma](screenshots/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20004811.png) |
 
 ### koleksiyon vitrini ve izleme sırası
 
 | tüm koleksiyon | izleme sırası |
 | :---: | :---: |
-| ![tüm koleksiyon](screenshots/vitrin.png) | ![izleme sırası](screenshots/sira.png) |
+| ![tüm koleksiyon](screenshots/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20004852.png) | ![izleme sırası](screenshots/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20005033.png) |
 
 ### detay çekmecesi ve yönetici paneli
 
 | detay ve bölüm takibi | yönetici paneli |
 | :---: | :---: |
-| ![detay ve bölüm takibi](screenshots/detay.png) | ![yönetici paneli](screenshots/yonetici.png) |
+| ![detay ve bölüm takibi](screenshots/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20004943.png) | ![yönetici paneli](screenshots/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20005740.png) |
 
 ## kullanılan teknolojiler
 **programlama dili:** java
