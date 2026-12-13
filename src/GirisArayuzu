@@ -1451,7 +1451,14 @@ public class GirisArayuzu extends JFrame {
                 islemMenusu.add(i5);
             }
 
-            islemMenusu.show(seciliIslemBtn, 0, seciliIslemBtn.getHeight());
+            islemMenusu.pack();
+            int menuH = islemMenusu.getPreferredSize().height;
+            int acilisY = -menuH - 4;
+            Point ekranKonumu = seciliIslemBtn.getLocationOnScreen();
+            if (ekranKonumu.y + acilisY < 8) {
+                acilisY = seciliIslemBtn.getHeight() + 2;
+            }
+            islemMenusu.show(seciliIslemBtn, 0, acilisY);
         });
 
         altBolge.add(seciliIslemBtn, BorderLayout.WEST);
