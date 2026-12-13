@@ -1,9 +1,13 @@
-//kullanıcının belirlediği kriterlere göre içerikleri filtreleyen sorgu-filtre sınıfı.
+import java.util.Locale;
+
+// kullanıcının belirlediği kriterlere göre içerikleri filtreleyen sorgu-filtre sınıfı.
 public class SorguFiltresi {
-    private String ad;               
-    private String tur;                
-    private IzlemeDurumu durum;        
-    private Integer maxKalanSure;      
+    private static final Locale TR = Locale.of("tr", "TR");
+
+    private String ad;
+    private String tur;
+    private IzlemeDurumu durum;
+    private Integer maxKalanSure;
 
     public SorguFiltresi adIcerir(String ad) { this.ad = ad; return this; }
     public SorguFiltresi turEsit(String tur) { this.tur = tur; return this; }
@@ -11,8 +15,15 @@ public class SorguFiltresi {
     public SorguFiltresi maxKalanSure(int dakika) { this.maxKalanSure = dakika; return this; }
 
     public boolean uyuyorMu(Icerik i) {
-        if (ad != null && !i.getAd().toLowerCase().contains(ad.toLowerCase())) return false;
-        if (tur != null && (i.getTur() == null || !i.getTur().equalsIgnoreCase(tur))) return false;
+        if (i == null) return false;
+        if (ad != null) {
+            String icerikAd = i.getAd();
+            if (icerikAd == null || !icerikAd.toLowerCase(TR).contains(ad.toLowerCase(TR))) return false;
+        }
+        if (tur != null) {
+            String icerikTur = i.getTur();
+            if (icerikTur == null || !icerikTur.toLowerCase(TR).equals(tur.toLowerCase(TR))) return false;
+        }
         if (durum != null && i.getDurum() != durum) return false;
         if (maxKalanSure != null && i.kalanSure() > maxKalanSure) return false;
         return true;
