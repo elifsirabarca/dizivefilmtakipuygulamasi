@@ -1,6 +1,25 @@
 # dizivefilmtakipuygulamasi
 veri yapıları dönem sonu projesi/dizivefilmtakipuygulamasi
  bu proje, kullanıcıların izledikleri ve izleyecekleri film ile dizileri kişisel bir arşivde düzenli şekilde tutmalarını, izleme planı oluşturmalarını, bölüm ilerlemelerini kaydetmelerini ve içerikleri filtreleyip sıralamalarını sağlayan bir masaüstü uygulamasıdır. dış katalog bağlantısı olmadan kullanıcı verileri doğrudan sisteme elle girilir.
+## ekran görüntüleri
+
+### giriş ve hesap oluşturma
+
+| giriş ekranı | yeni hesap oluşturma |
+| :---: | :---: |
+| ![giriş ekranı](screenshots/giris.png) | ![yeni hesap oluşturma](screenshots/kayit.png) |
+
+### koleksiyon vitrini ve izleme sırası
+
+| tüm koleksiyon | izleme sırası |
+| :---: | :---: |
+| ![tüm koleksiyon](screenshots/vitrin.png) | ![izleme sırası](screenshots/sira.png) |
+
+### detay çekmecesi ve yönetici paneli
+
+| detay ve bölüm takibi | yönetici paneli |
+| :---: | :---: |
+| ![detay ve bölüm takibi](screenshots/detay.png) | ![yönetici paneli](screenshots/yonetici.png) |
 
 ## kullanılan teknolojiler
 **programlama dili:** java
