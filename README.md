@@ -1,25 +1,26 @@
 # dizivefilmtakipuygulamasi
 veri yapıları dönem sonu projesi/dizivefilmtakipuygulamasi
  bu proje, kullanıcıların izledikleri ve izleyecekleri film ile dizileri kişisel bir arşivde düzenli şekilde tutmalarını, izleme planı oluşturmalarını, bölüm ilerlemelerini kaydetmelerini ve içerikleri filtreleyip sıralamalarını sağlayan bir masaüstü uygulamasıdır. dış katalog bağlantısı olmadan kullanıcı verileri doğrudan sisteme elle girilir.
+
 ## ekran görüntüleri
 
 ### giriş ve hesap oluşturma
 
 | giriş ekranı | yeni hesap oluşturma |
 | :---: | :---: |
-| ![giriş ekranı](screenshots/Ekran görüntüsü 2026-12-14 011121.png) | ![yeni hesap oluşturma](screenshots/Ekran görüntüsü 2026-12-14 011135.png) |
+| <img src="screenshots/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20011121.png" alt="giriş ekranı" width="360" /> | <img src="screenshots/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20011135.png" alt="yeni hesap oluşturma" width="360" /> |
 
 ### koleksiyon vitrini ve izleme sırası
 
 | tüm koleksiyon | izleme sırası |
 | :---: | :---: |
-| ![tüm koleksiyon](screenshots/Ekran görüntüsü 2026-12-14 011231.png) | ![izleme sırası](screenshots/Ekran görüntüsü 2026-12-14 011320.png) |
+| <img src="screenshots/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20011231.png" alt="tüm koleksiyon" width="420" /> | <img src="screenshots/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20011320.png" alt="izleme sırası" width="420" /> |
 
 ### detay çekmecesi ve yönetici paneli
 
 | detay ve bölüm takibi | yönetici paneli |
 | :---: | :---: |
-| ![detay ve bölüm takibi](screenshots/Ekran görüntüsü 2026-12-14 011257.png) | ![yönetici paneli](screenshots/Ekran görüntüsü 2026-12-14 011346.png) |
+| <img src="screenshots/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20011257.png" alt="detay ve bölüm takibi" width="420" /> | <img src="screenshots/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-12-14%20011346.png" alt="yönetici paneli" width="420" /> |
 
 ## kullanılan teknolojiler
 **programlama dili:** java
