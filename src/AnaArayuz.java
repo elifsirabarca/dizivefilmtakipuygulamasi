@@ -114,6 +114,7 @@ public class AnaArayuz extends JFrame {
 
     // sağ detay çekmecesi bileşenleri
     private JComponent sagDetayCekmecesi;
+    private JPanel detayAfisKutu;
     private JLabel detayAfisEtiketi;
     private ModernButon afisSecBtn;
     private ModernButon afisKaldirBtn;
@@ -206,6 +207,98 @@ public class AnaArayuz extends JFrame {
         UIManager.put("FileChooser.detailsViewButtonToolTipText", "Ayrıntılar");
     }
 
+    private void koyuDosyaSeciciUygula(Component bilesen) {
+        if (bilesen == null) return;
+
+        if (bilesen instanceof JTextField) {
+            JTextField tf = (JTextField) bilesen;
+            tf.setOpaque(true);
+            tf.setBackground(BG_GIRIS);
+            tf.setForeground(Color.WHITE);
+            tf.setCaretColor(Color.WHITE);
+            tf.setDisabledTextColor(YAZI_IKINCIL);
+        } else if (bilesen instanceof JComboBox) {
+            @SuppressWarnings("unchecked")
+            JComboBox<Object> cb = (JComboBox<Object>) bilesen;
+            cb.setOpaque(true);
+            cb.setBackground(BG_GIRIS);
+            cb.setForeground(Color.WHITE);
+            cb.setRenderer(new DefaultListCellRenderer() {
+                @Override
+                public Component getListCellRendererComponent(JList<?> list, Object value, int index,
+                                                              boolean isSelected, boolean cellHasFocus) {
+                    JLabel lbl = (JLabel) super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                    lbl.setOpaque(true);
+                    lbl.setBackground(isSelected ? BG_KART_HOVER : BG_GIRIS);
+                    lbl.setForeground(Color.WHITE);
+                    return lbl;
+                }
+            });
+        } else if (bilesen instanceof JList) {
+            JList<?> liste = (JList<?>) bilesen;
+            liste.setOpaque(true);
+            liste.setBackground(BG_TUVAL);
+            liste.setForeground(Color.WHITE);
+            liste.setSelectionBackground(BG_KART_HOVER);
+            liste.setSelectionForeground(Color.WHITE);
+        } else if (bilesen instanceof JTable) {
+            JTable tablo = (JTable) bilesen;
+            tablo.setOpaque(true);
+            tablo.setBackground(BG_TUVAL);
+            tablo.setForeground(Color.WHITE);
+            tablo.setSelectionBackground(BG_KART_HOVER);
+            tablo.setSelectionForeground(Color.WHITE);
+            if (tablo.getTableHeader() != null) {
+                tablo.getTableHeader().setBackground(BG_GIRIS);
+                tablo.getTableHeader().setForeground(Color.WHITE);
+            }
+        } else if (bilesen instanceof JToggleButton) {
+            JToggleButton tb = (JToggleButton) bilesen;
+            tb.setOpaque(true);
+            tb.setBackground(tb.isSelected() ? BG_KART_HOVER : BG_GIRIS);
+            tb.setForeground(Color.WHITE);
+            tb.setFocusPainted(false);
+        } else if (bilesen instanceof JButton) {
+            JButton btn = (JButton) bilesen;
+            btn.setOpaque(true);
+            btn.setBackground(BG_GIRIS);
+            btn.setForeground(Color.WHITE);
+            btn.setFocusPainted(false);
+        } else if (bilesen instanceof JLabel) {
+            JLabel lbl = (JLabel) bilesen;
+            lbl.setForeground(Color.WHITE);
+        } else if (bilesen instanceof JScrollPane) {
+            JScrollPane sp = (JScrollPane) bilesen;
+            sp.setOpaque(true);
+            sp.setBackground(BG_TUVAL);
+            sp.getViewport().setOpaque(true);
+            sp.getViewport().setBackground(BG_TUVAL);
+        } else if (bilesen instanceof JPanel) {
+            JPanel p = (JPanel) bilesen;
+            p.setOpaque(true);
+            p.setBackground(BG_KART);
+        } else {
+            bilesen.setBackground(BG_KART);
+            bilesen.setForeground(Color.WHITE);
+        }
+
+        if (bilesen instanceof Container) {
+            for (Component alt : ((Container) bilesen).getComponents()) {
+                koyuDosyaSeciciUygula(alt);
+            }
+        }
+    }
+
+    private JFileChooser koyuDosyaSeciciHazirla(String baslik) {
+        JFileChooser secici = new JFileChooser();
+        secici.setDialogTitle(baslik);
+        secici.setBackground(BG_KART);
+        secici.setForeground(Color.WHITE);
+        SwingUtilities.updateComponentTreeUI(secici);
+        koyuDosyaSeciciUygula(secici);
+        return secici;
+    }
+
     private static String puanMetniBicimle(double puan) {
         if (puan <= 0.0) return "Puan verilmemiş";
         double yuvarlanmis = Math.round(puan * 2.0) / 2.0;
@@ -219,6 +312,26 @@ public class AnaArayuz extends JFrame {
         if (puan <= 0.0) return 0;
         int indeks = (int) Math.round(puan * 2.0);
         return Math.max(0, Math.min(BOLUM_PUAN_SECENEKLERI.length - 1, indeks));
+    }
+
+    private static String sezonBolumMetniniKisaBicimle(Dizi d) {
+        String ham = d.sezonBolumleriMetni();
+        if (ham == null || ham.trim().isEmpty()) {
+            return d.getSezonSayisi() + " sezon";
+        }
+        String[] parcalar = ham.split(",");
+        if (parcalar.length <= 4) {
+            return ham.replace(",", ", ");
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < parcalar.length; i++) {
+            if (i > 0) sb.append(", ");
+            sb.append(parcalar[i].trim());
+            if ((i + 1) % 4 == 0 && i + 1 < parcalar.length) {
+                sb.append("<br>");
+            }
+        }
+        return sb.toString();
     }
 
     // =========================================================================
@@ -708,8 +821,7 @@ public class AnaArayuz extends JFrame {
         );
 
         if (secim == 0) {
-            JFileChooser fc = new JFileChooser();
-            fc.setDialogTitle("Koleksiyon Yedeğini Kaydet");
+            JFileChooser fc = koyuDosyaSeciciHazirla("Koleksiyon Yedeğini Kaydet");
             fc.setSelectedFile(new File("yedek_" + kullaniciDosyaAdi));
             if (fc.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
                 try {
@@ -721,8 +833,7 @@ public class AnaArayuz extends JFrame {
                 }
             }
         } else if (secim == 1) {
-            JFileChooser fc = new JFileChooser();
-            fc.setDialogTitle("Yedek Dosyası Seç");
+            JFileChooser fc = koyuDosyaSeciciHazirla("Yedek Dosyası Seç");
             if (fc.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
                 if (!koyuOnayDiyalogu(
                         "Geri Yükleme Onayı",
@@ -1083,46 +1194,53 @@ public class AnaArayuz extends JFrame {
         JPanel ustBilgi = new JPanel(new BorderLayout(12, 0));
         ustBilgi.setBackground(BG_SIDEBAR);
 
-        JPanel afisKutu = new JPanel(new BorderLayout(0, 6));
-        afisKutu.setBackground(BG_SIDEBAR);
+        detayAfisKutu = new JPanel();
+        detayAfisKutu.setLayout(new BoxLayout(detayAfisKutu, BoxLayout.Y_AXIS));
+        detayAfisKutu.setBackground(BG_SIDEBAR);
 
         detayAfisEtiketi = new JLabel("", SwingConstants.CENTER);
         detayAfisEtiketi.setPreferredSize(new Dimension(105, 152));
+        detayAfisEtiketi.setMinimumSize(new Dimension(60, 60));
+        detayAfisEtiketi.setMaximumSize(new Dimension(160, 160));
         detayAfisEtiketi.setBorder(new LineBorder(KENARLIK, 1));
         detayAfisEtiketi.setOpaque(true);
         detayAfisEtiketi.setBackground(BG_TUVAL);
+        detayAfisEtiketi.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         JPanel afisButonSatiri = new JPanel(new GridLayout(1, 0, 4, 0));
         afisButonSatiri.setBackground(BG_SIDEBAR);
+        afisButonSatiri.setAlignmentX(Component.LEFT_ALIGNMENT);
+        afisButonSatiri.setMaximumSize(new Dimension(160, 28));
 
         afisSecBtn = new ModernButon("Afiş Ekle", BG_GIRIS, YAZI_ANA);
         afisSecBtn.setFont(new Font(FONT_ANA, Font.BOLD, 10));
-        afisSecBtn.setBorder(new EmptyBorder(6, 6, 6, 6));
+        afisSecBtn.setBorder(new EmptyBorder(5, 6, 5, 6));
         afisSecBtn.addActionListener(e -> afisSecVeYukle());
 
         afisKaldirBtn = new ModernButon("Kaldır", KIRMIZI, Color.WHITE);
         afisKaldirBtn.setFont(new Font(FONT_ANA, Font.BOLD, 10));
-        afisKaldirBtn.setBorder(new EmptyBorder(6, 6, 6, 6));
+        afisKaldirBtn.setBorder(new EmptyBorder(5, 6, 5, 6));
         afisKaldirBtn.setVisible(false);
         afisKaldirBtn.addActionListener(e -> afisKaldir());
 
         afisButonSatiri.add(afisSecBtn);
         afisButonSatiri.add(afisKaldirBtn);
 
-        afisKutu.add(detayAfisEtiketi, BorderLayout.CENTER);
-        afisKutu.add(afisButonSatiri, BorderLayout.SOUTH);
+        detayAfisKutu.add(detayAfisEtiketi);
+        detayAfisKutu.add(Box.createVerticalStrut(6));
+        detayAfisKutu.add(afisButonSatiri);
 
         JPanel metinBilgi = new JPanel();
         metinBilgi.setLayout(new BoxLayout(metinBilgi, BoxLayout.Y_AXIS));
         metinBilgi.setBackground(BG_SIDEBAR);
 
-        JPanel baslikUstSatir = new JPanel(new BorderLayout(8, 0));
+        JPanel baslikUstSatir = new JPanel(new BorderLayout(6, 0));
         baslikUstSatir.setBackground(BG_SIDEBAR);
         baslikUstSatir.setAlignmentX(Component.LEFT_ALIGNMENT);
         baslikUstSatir.setMaximumSize(new Dimension(Integer.MAX_VALUE, 32));
 
         detayBaslikEtiketi = new JLabel("Seçim Yok");
-        detayBaslikEtiketi.setFont(new Font(FONT_ANA, Font.BOLD, 17));
+        detayBaslikEtiketi.setFont(new Font(FONT_ANA, Font.BOLD, 16));
         detayBaslikEtiketi.setForeground(YAZI_ANA);
 
         ModernButon cekmeceKapatBtn = new ModernButon("×", BG_GIRIS, YAZI_IKINCIL);
@@ -1150,20 +1268,30 @@ public class AnaArayuz extends JFrame {
 
         detayIlerlemeBari = new JProgressBar(0, 100);
         detayIlerlemeBari.setPreferredSize(new Dimension(150, 6));
-        detayIlerlemeBari.setMaximumSize(new Dimension(175, 6));
+        detayIlerlemeBari.setMaximumSize(new Dimension(190, 6));
         detayIlerlemeBari.setBackground(BG_GIRIS);
         detayIlerlemeBari.setForeground(KEHRIBAR);
         detayIlerlemeBari.setBorderPainted(false);
         detayIlerlemeBari.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        JLabel puanEtiket = new JLabel("Genel Puan (Sol: Yarım, Sağ: Tam)");
-        puanEtiket.setFont(new Font(FONT_ANA, Font.PLAIN, 10));
+        JLabel puanEtiket = new JLabel("Genel Puan");
+        puanEtiket.setFont(new Font(FONT_ANA, Font.PLAIN, 11));
         puanEtiket.setForeground(YAZI_IKINCIL);
         puanEtiket.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         yildizPaneli = new YildizPaneli(20, secilenYildiz -> {
             if (seciliIcerik == null) return;
             double eskiYildiz = seciliIcerik.getPuan() / 2.0;
+            if (Math.abs(eskiYildiz - secilenYildiz) < 0.001) {
+                yiginaIslemKaydet(seciliIcerik, "Puan sıfırlandı");
+                seciliIcerik.setPuan(0.0);
+                yildizPaneli.setYildizDegeri(0.0);
+                degisiklikleriKaydet();
+                vitriniYenile();
+                icerikSec(seciliIcerik);
+                bilgiVer("\"" + seciliIcerik.getAd() + "\" puanı sıfırlandı.");
+                return;
+            }
             double yeniPuan = secilenYildiz * 2.0;
             yiginaIslemKaydet(seciliIcerik, "Puan (" + eskiYildiz + " -> " + secilenYildiz + " yıldız)");
             seciliIcerik.setPuan(yeniPuan);
@@ -1187,7 +1315,7 @@ public class AnaArayuz extends JFrame {
         metinBilgi.add(Box.createVerticalStrut(3));
         metinBilgi.add(yildizPaneli);
 
-        ustBilgi.add(afisKutu, BorderLayout.WEST);
+        ustBilgi.add(detayAfisKutu, BorderLayout.WEST);
         ustBilgi.add(metinBilgi, BorderLayout.CENTER);
 
         JPanel aksiyonGrid = new JPanel(new GridLayout(3, 2, 8, 8));
@@ -1207,8 +1335,13 @@ public class AnaArayuz extends JFrame {
         geriAlBtn.addActionListener(e -> seciliIcerigiGeriAl());
         puanSifirlaBtn.addActionListener(e -> {
             if (seciliIcerik == null) return;
+            if (seciliIcerik.getPuan() <= 0.0) {
+                bilgiVer("\"" + seciliIcerik.getAd() + "\" için zaten genel puan verilmemiş.");
+                return;
+            }
             yiginaIslemKaydet(seciliIcerik, "Puan sıfırlandı");
             seciliIcerik.setPuan(0.0);
+            yildizPaneli.setYildizDegeri(0.0);
             degisiklikleriKaydet();
             vitriniYenile();
             icerikSec(seciliIcerik);
@@ -1240,26 +1373,26 @@ public class AnaArayuz extends JFrame {
         gunlukBaslik.setFont(new Font(FONT_ANA, Font.BOLD, 11));
         notUstBar.add(gunlukBaslik, BorderLayout.WEST);
 
-        JPanel bolumSeciciler = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        JPanel bolumSeciciler = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 4));
         bolumSeciciler.setBackground(BG_SIDEBAR);
         bolumSeciciler.setAlignmentX(Component.LEFT_ALIGNMENT);
-        bolumSeciciler.setMaximumSize(new Dimension(Integer.MAX_VALUE, 32));
+        bolumSeciciler.setMaximumSize(new Dimension(Integer.MAX_VALUE, 68));
 
         sezonNotSecici = koyuComboBoxOlustur(new String[]{"Genel"});
         sezonNotSecici.setFont(new Font(FONT_ANA, Font.PLAIN, 11));
-        sezonNotSecici.setPreferredSize(new Dimension(92, 28));
+        sezonNotSecici.setPreferredSize(new Dimension(80, 28));
         sezonNotSecici.setVisible(false);
         sezonNotSecici.addActionListener(e -> sezonSecimiDegisti());
 
         bolumNotSecici = koyuComboBoxOlustur(new String[]{"B1"});
         bolumNotSecici.setFont(new Font(FONT_ANA, Font.PLAIN, 11));
-        bolumNotSecici.setPreferredSize(new Dimension(88, 28));
+        bolumNotSecici.setPreferredSize(new Dimension(76, 28));
         bolumNotSecici.setVisible(false);
         bolumNotSecici.addActionListener(e -> seciliBolumNotunuYukle());
 
         bolumPuanSecici = koyuComboBoxOlustur(BOLUM_PUAN_SECENEKLERI);
         bolumPuanSecici.setFont(new Font(FONT_ANA, Font.PLAIN, 11));
-        bolumPuanSecici.setPreferredSize(new Dimension(108, 28));
+        bolumPuanSecici.setPreferredSize(new Dimension(98, 28));
         bolumPuanSecici.setVisible(false);
         bolumPuanSecici.addActionListener(e -> seciliBolumePuanVer());
 
@@ -1341,8 +1474,8 @@ public class AnaArayuz extends JFrame {
         cekmece.add(silBtn, BorderLayout.SOUTH);
 
         JScrollPane cekmeceScroll = new JScrollPane(cekmece);
-        cekmeceScroll.setPreferredSize(new Dimension(395, 0));
-        cekmeceScroll.setMinimumSize(new Dimension(395, 0));
+        cekmeceScroll.setPreferredSize(new Dimension(465, 0));
+        cekmeceScroll.setMinimumSize(new Dimension(465, 0));
         cekmeceScroll.setBorder(BorderFactory.createMatteBorder(0, 1, 0, 0, KENARLIK));
         cekmeceScroll.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         cekmeceScroll.getViewport().setBackground(BG_SIDEBAR);
@@ -1428,8 +1561,8 @@ public class AnaArayuz extends JFrame {
                 }
             } else {
                 if (yatayMi) {
-                    hedefGenislik = 128;
-                    hedefYukseklik = 84;
+                    hedefGenislik = 124;
+                    hedefYukseklik = 82;
                 } else {
                     hedefGenislik = 88;
                     hedefYukseklik = 128;
@@ -1696,7 +1829,7 @@ public class AnaArayuz extends JFrame {
 
         if (afisDosyasi != null && afisDosyasi.exists()) {
             boolean yatay = gorselYatayMi(afisDosyasi);
-            miniPoster.setPreferredSize(yatay ? new Dimension(128, 84) : new Dimension(88, 128));
+            miniPoster.setPreferredSize(yatay ? new Dimension(124, 82) : new Dimension(88, 128));
             ImageIcon ikon = afisIkonuHazirla(afisDosyasi, false);
             miniPoster.setIcon(ikon);
         } else {
@@ -1868,16 +2001,21 @@ public class AnaArayuz extends JFrame {
         boolean filmMi = icerik instanceof Film;
         String favSatiri = icerik.isFavoriMi() ? "<br><span style='color:#E06C75;'>Favorilerde</span>" : "";
 
+        String yol = icerik.getAfisYolu();
+        File afisDosyasi = (yol != null && !yol.isEmpty()) ? new File(yol) : null;
+        boolean yatayAfis = afisDosyasi != null && afisDosyasi.exists() && gorselYatayMi(afisDosyasi);
+        int metinGenislik = yatayAfis ? 215 : 235;
+
         String detay;
         if (filmMi) {
             String sureSatiri = icerik.toplamSure() > 0 ? "<br>Süre: " + icerik.toplamSure() + " dk" : "";
-            detay = "<html>Tür: " + icerik.getTur() + "<br>Yönetmen: " + ((Film) icerik).getYonetmen() + sureSatiri + favSatiri + "</html>";
+            detay = "<html><div style='width:" + metinGenislik + "px;'>Tür: " + icerik.getTur() + "<br>Yönetmen: " + ((Film) icerik).getYonetmen() + sureSatiri + favSatiri + "</div></html>";
         } else {
             Dizi d = (Dizi) icerik;
-            detay = "<html>Tür: " + d.getTur()
-                    + "<br>Sezon Bölümleri: " + d.sezonBolumleriMetni()
+            detay = "<html><div style='width:" + metinGenislik + "px;'>Tür: " + d.getTur()
+                    + "<br>Sezon Bölümleri: " + sezonBolumMetniniKisaBicimle(d)
                     + "<br>İlerleme: " + d.mevcutSezonBolumEtiketi() + " (" + d.getIzlenenBolum() + "/" + d.getToplamBolum() + ")"
-                    + favSatiri + "</html>";
+                    + favSatiri + "</div></html>";
         }
         detayMetaEtiketi.setText(detay);
 
@@ -1927,23 +2065,31 @@ public class AnaArayuz extends JFrame {
         detayFavBtn.setText(icerik.isFavoriMi() ? "Favoriden Çıkar" : "Favoriye Ekle");
         detayKuyrukBtn.setText(izlemeKuyrugu.planda(icerik.getId()) ? "Sıradan Çıkar" : "Sıraya Al");
 
-        String yol = icerik.getAfisYolu();
-        File afisDosyasi = (yol != null && !yol.isEmpty()) ? new File(yol) : null;
-        if (afisDosyasi != null && afisDosyasi.exists()) {
-            boolean yatay = gorselYatayMi(afisDosyasi);
-            detayAfisEtiketi.setPreferredSize(yatay ? new Dimension(148, 96) : new Dimension(105, 152));
+        ImageIcon ikon = (afisDosyasi != null && afisDosyasi.exists()) ? afisIkonuHazirla(afisDosyasi, true) : null;
+        if (ikon != null) {
+            Dimension gorselBoyutu = new Dimension(ikon.getIconWidth(), ikon.getIconHeight());
+            detayAfisEtiketi.setPreferredSize(gorselBoyutu);
+            detayAfisEtiketi.setMinimumSize(gorselBoyutu);
+            detayAfisEtiketi.setMaximumSize(gorselBoyutu);
             detayAfisEtiketi.setText("");
-            detayAfisEtiketi.setIcon(afisIkonuHazirla(afisDosyasi, true));
+            detayAfisEtiketi.setIcon(ikon);
             afisSecBtn.setText("Değiştir");
             afisKaldirBtn.setVisible(true);
         } else {
-            detayAfisEtiketi.setPreferredSize(new Dimension(105, 152));
+            Dimension bosBoyut = new Dimension(105, 152);
+            detayAfisEtiketi.setPreferredSize(bosBoyut);
+            detayAfisEtiketi.setMinimumSize(bosBoyut);
+            detayAfisEtiketi.setMaximumSize(bosBoyut);
             detayAfisEtiketi.setIcon(null);
             detayAfisEtiketi.setForeground(YAZI_IKINCIL);
             detayAfisEtiketi.setFont(new Font(FONT_ANA, Font.BOLD, 11));
             detayAfisEtiketi.setText("<html><center>Afiş<br>Yok</center></html>");
             afisSecBtn.setText("Afiş Ekle");
             afisKaldirBtn.setVisible(false);
+        }
+        if (detayAfisKutu != null) {
+            detayAfisKutu.revalidate();
+            detayAfisKutu.repaint();
         }
         detayAfisEtiketi.revalidate();
         detayAfisEtiketi.repaint();
@@ -1962,7 +2108,7 @@ public class AnaArayuz extends JFrame {
 
         int guvenliAdet = Math.max(1, Math.min(200, adet));
         for (int i = 0; i < guvenliAdet; i++) {
-            int varsayilan = (mevcutDegerler != null && i < mevcutDegerler.length) ? mevcutDegerler[i] : 10;
+            int varsayilan = (mevcutDegerler != null && i < mevcutDegerler.length) ? mevcutDegerler[i] : 1;
             JTextField tf = new JTextField(String.valueOf(varsayilan), 8);
             tf.setOpaque(true);
             tf.setBackground(BG_GIRIS);
@@ -2040,13 +2186,14 @@ public class AnaArayuz extends JFrame {
         sezonSayisiSatiri.setVisible(false);
         sezonScroll.setVisible(false);
 
+        final int[] sonKutuAdedi = {-1};
         Runnable sezonKutulariniYenile = () -> {
             int[] eskiDegerler = new int[sezonBolumAlanlari.size()];
             for (int i = 0; i < sezonBolumAlanlari.size(); i++) {
                 try {
                     eskiDegerler[i] = Integer.parseInt(sezonBolumAlanlari.get(i).getText().trim());
                 } catch (NumberFormatException ignored) {
-                    eskiDegerler[i] = 10;
+                    eskiDegerler[i] = 1;
                 }
             }
             int yeniAdet;
@@ -2056,16 +2203,18 @@ public class AnaArayuz extends JFrame {
             } catch (NumberFormatException ex) {
                 yeniAdet = 1;
             }
+            if (yeniAdet == sonKutuAdedi[0]) return;
+            sonKutuAdedi[0] = yeniAdet;
+
             sezonAlanlariKapsayici.removeAll();
             sezonAlanlariKapsayici.add(sezonKutulariniOlustur(yeniAdet, eskiDegerler, sezonBolumAlanlari), BorderLayout.CENTER);
             sezonScroll.setPreferredSize(new Dimension(360, sezonScrollYuksekligiHesapla(yeniAdet)));
-            koyuFormStilUygula(form);
             sezonAlanlariKapsayici.revalidate();
             sezonAlanlariKapsayici.repaint();
             sezonScroll.revalidate();
             sezonScroll.repaint();
             Window pencere = SwingUtilities.getWindowAncestor(form);
-            if (pencere != null) {
+            if (pencere != null && pencere.isShowing()) {
                 pencere.pack();
             }
         };
@@ -2094,7 +2243,7 @@ public class AnaArayuz extends JFrame {
             sezonSayisiSatiri.setVisible(!filmMi);
             sezonScroll.setVisible(!filmMi);
             Window pencere = SwingUtilities.getWindowAncestor(form);
-            if (pencere != null) {
+            if (pencere != null && pencere.isShowing()) {
                 pencere.pack();
             }
         });
@@ -2142,7 +2291,7 @@ public class AnaArayuz extends JFrame {
                     sure = Integer.parseInt(sureIn.getText().trim());
                     if (sure < 1 || sure > 10000) throw new NumberFormatException();
                 } catch (NumberFormatException ex) {
-                    koyuBilgiDiyalogu("Geçersiz Süre", "Film süresi 1 ile 10.000 dakika arasında bir tam sayı olmalıdır (örneğin: 120).", KEHRIBAR);
+                    koyuBilgiDiyalogu("Geçersiz Süre", "Film süresi 1 ile 10.000 dakika arasında olmalıdır (örneğin: 120).", KEHRIBAR);
                     sureIn.requestFocusInWindow();
                     continue;
                 }
@@ -2257,6 +2406,7 @@ public class AnaArayuz extends JFrame {
 
             sezonAlanlariKapsayici.add(sezonKutulariniOlustur(baslangicBolumleri.length, baslangicBolumleri, sezonBolumAlanlari), BorderLayout.CENTER);
 
+            final int[] sonKutuAdedi = {baslangicBolumleri.length};
             sezonSayisiInput.getDocument().addDocumentListener(new DocumentListener() {
                 private void guncelle() {
                     int[] eskiDegerler = new int[sezonBolumAlanlari.size()];
@@ -2264,7 +2414,7 @@ public class AnaArayuz extends JFrame {
                         try {
                             eskiDegerler[i] = Integer.parseInt(sezonBolumAlanlari.get(i).getText().trim());
                         } catch (NumberFormatException ignored) {
-                            eskiDegerler[i] = 10;
+                            eskiDegerler[i] = 1;
                         }
                     }
                     int yeniAdet;
@@ -2274,16 +2424,18 @@ public class AnaArayuz extends JFrame {
                     } catch (NumberFormatException ex) {
                         yeniAdet = 1;
                     }
+                    if (yeniAdet == sonKutuAdedi[0]) return;
+                    sonKutuAdedi[0] = yeniAdet;
+
                     sezonAlanlariKapsayici.removeAll();
                     sezonAlanlariKapsayici.add(sezonKutulariniOlustur(yeniAdet, eskiDegerler, sezonBolumAlanlari), BorderLayout.CENTER);
                     sezonScroll.setPreferredSize(new Dimension(360, sezonScrollYuksekligiHesapla(yeniAdet)));
-                    koyuFormStilUygula(form);
                     sezonAlanlariKapsayici.revalidate();
                     sezonAlanlariKapsayici.repaint();
                     sezonScroll.revalidate();
                     sezonScroll.repaint();
                     Window pencere = SwingUtilities.getWindowAncestor(form);
-                    if (pencere != null) {
+                    if (pencere != null && pencere.isShowing()) {
                         pencere.pack();
                     }
                 }
@@ -2513,9 +2665,9 @@ public class AnaArayuz extends JFrame {
 
     private void afisSecVeYukle() {
         if (seciliIcerik == null) return;
-        JFileChooser secici = new JFileChooser();
-        secici.setDialogTitle("Afiş Görseli Seç");
+        JFileChooser secici = koyuDosyaSeciciHazirla("Afiş Görseli Seç");
         secici.setFileFilter(new FileNameExtensionFilter("Görsel Dosyaları (JPG, PNG, WEBP)", "jpg", "jpeg", "png", "webp"));
+        koyuDosyaSeciciUygula(secici);
         if (secici.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
             File kaynakDosya = secici.getSelectedFile();
             String eskiYol = seciliIcerik.getAfisYolu();
@@ -2881,7 +3033,6 @@ public class AnaArayuz extends JFrame {
                 @Override
                 public void mouseClicked(MouseEvent e) {
                     double secilen = koordinattanYildizHesapla(e.getX());
-                    setYildizDegeri(secilen);
                     tiklamaOlayi.accept(secilen);
                 }
             });
@@ -2900,7 +3051,10 @@ public class AnaArayuz extends JFrame {
         }
 
         public void setYildizDegeri(double deger) {
-            this.yildizDegeri = deger;
+            this.yildizDegeri = Math.max(0.0, deger);
+            if (this.yildizDegeri <= 0.0) {
+                this.hoverDegeri = 0.0;
+            }
             repaint();
         }
 
